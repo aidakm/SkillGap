@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillGap</title><meta name="description" content="Отметьте навыки и узнайте, чего не хватает до вакансий Junior Frontend. План на 30 дней.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F9;--surface:#fff;--ink:#14213D;--muted:#46506B;--line:#D9DEEA;--accent:#2F4BFF;--have:#0A7A64;--have-bg:#DDF5EE;--miss:#B83614;--miss-bg:#FFE6DF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/24px Onest,system-ui,sans-serif}
+h1,h2,h3,.num,.logo,.pct{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:700}
+h1{font-size:44px;line-height:56px}h2{font-size:32px;line-height:42px}h3{font-size:18px;line-height:26px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 120px 80px}
+header{display:flex;justify-content:space-between;align-items:center;height:80px;margin-bottom:24px}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;background:none;border:0;color:var(--ink);cursor:pointer}
+.logo i{display:block;width:6px;height:18px;border-radius:2px;background:var(--have)}
+.logo span{display:flex;gap:2px;align-items:flex-end}.logo i:last-child{background:var(--miss);height:11px}
+.steps{display:flex;gap:6px}.steps i{width:28px;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--accent)}
+.muted{color:var(--muted)}.cap{font-size:14px;line-height:20px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.btn{font:700 15px/24px Onest,system-ui,sans-serif;border-radius:14px;padding:13px 26px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
+.hero{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center;padding:24px 0 64px}
+.hero p{margin:24px 0 32px;color:var(--muted);font-size:18px;line-height:28px;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.seg{display:flex;align-items:flex-end;justify-content:center;min-height:64px;padding:8px 2px;border-radius:10px;font-size:14px;line-height:18px;text-align:center;overflow-wrap:anywhere}
+.seg.have{background:var(--have-bg);border:1.5px solid var(--have);color:var(--have)}
+.seg.miss{background:var(--miss-bg);border:1.5px dashed var(--miss);color:var(--miss)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.num{font-size:28px;color:var(--accent);display:block;margin-bottom:12px}
+.profs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.prof{min-height:150px}.prof.on{border:2px solid var(--accent)}.prof.off{opacity:.55}
+.tag{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:8px;font-size:14px;line-height:20px;background:var(--line)}
+.on .tag{background:var(--have-bg);color:var(--have)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;margin:40px 0 32px}
+.tabs button{font:15px/24px Onest,system-ui,sans-serif;border:0;background:none;color:var(--muted);padding:7px 16px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{font:15px/24px Onest,system-ui,sans-serif;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.drop{border:2px dashed var(--line);text-align:center;padding:56px 24px}.drop.over{border-color:var(--accent)}
+.drop .btn{margin-top:12px}.err{color:var(--miss);margin-top:16px}.ok{color:var(--have);margin-top:16px}
+.loading{text-align:center;padding:140px 0}
+.bars{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:60px;margin-bottom:32px}
+.bars i{width:12px;border-radius:4px;background:var(--accent);animation:b 1s ease-in-out infinite alternate}
+@keyframes b{to{transform:scaleY(.45)}}
+.bars i{transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.bars i{animation:none}}
+.top{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start;margin-top:24px}
+.score{text-align:center}.pct{font-size:72px;line-height:88px;color:var(--accent)}.pct.hi{color:var(--have)}.pct.lo{color:var(--miss)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;align-items:start}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;margin-top:12px;font-size:15px}
+.row.have{background:var(--have-bg);color:var(--have)}.row.miss{background:var(--miss-bg);color:var(--miss)}
+.prio{display:flex;gap:14px;margin-top:20px}
+.prio b.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:400}
+.bar{height:10px;border-radius:5px;background:var(--line);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--have)}
+.weeks{margin-top:24px}
+.task{display:flex;gap:10px;margin-top:10px;font-size:15px;line-height:22px;align-items:flex-start}
+.task input{flex:none;width:20px;height:20px;accent-color:var(--have);margin-top:1px}
+.task input:checked+span{text-decoration:line-through;color:var(--muted)}
+.task a{color:var(--accent);margin-left:4px}
+.note{margin-top:16px}
+.ai-card{margin-top:24px;border:2px solid var(--accent)}
+.ai-badge{display:inline-block;font-size:12px;line-height:18px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.ai-text{white-space:normal}.ai-text.wait{color:var(--muted)}
+#ai-fab{position:fixed;right:24px;bottom:24px;z-index:20;display:flex;align-items:center;gap:8px;font:700 15px/24px Onest,system-ui,sans-serif;padding:12px 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(20,33,61,.25)}
+#ai-chat{position:fixed;right:24px;bottom:88px;z-index:20;width:360px;max-width:calc(100vw - 32px);height:480px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(20,33,61,.25);overflow:hidden}
+#ai-chat[hidden]{display:none}
+.ai-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ai-head button{border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
+.ai-msgs{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ai-msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:22px}
+.ai-msg.ai{background:var(--bg);align-self:flex-start}.ai-msg.me{background:var(--accent);color:#fff;align-self:flex-end}
+.ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ai-form input{flex:1;min-width:0;font:15px/22px Onest,system-ui,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface)}
+.ai-form .btn{padding:10px 16px}
+@media (max-width:700px){#ai-fab{right:16px;bottom:16px}#ai-chat{right:16px;bottom:76px;height:70vh}}
+@media (max-width:1100px){.wrap{padding-left:40px;padding-right:40px}.profs{grid-template-columns:1fr 1fr}.hero,.top{grid-template-columns:1fr}}
+@media (max-width:700px){
+.wrap{padding:0 20px 48px}header{height:64px;margin-bottom:12px}.steps i{width:14px}
+h1{font-size:30px;line-height:36px}h2{font-size:24px;line-height:32px}
+.hero{gap:24px;padding:0 0 32px}.hero p{font-size:16px;line-height:24px;margin:16px 0 20px}.hero .btn{width:100%}
+.grid{grid-template-columns:1fr 1fr}.seg{min-height:48px}
+.how,.profs,.two,.weeks{grid-template-columns:1fr}.profs{margin-top:24px}.prof{min-height:0}
+.card{padding:16px}.tabs{margin:20px 0}
+.actions{flex-direction:column-reverse;margin-top:24px}.actions .btn{width:100%}
+}
+</style></head><body>
+<button id="ai-fab" aria-expanded="false" aria-controls="ai-chat">✦ Спросить ИИ</button>
+<div id="ai-chat" role="dialog" aria-label="ИИ-помощник SkillGap" hidden>
+<div class="ai-head"><b>ИИ-помощник</b><button id="ai-close" aria-label="Закрыть чат">×</button></div>
+<div class="ai-msgs" id="ai-msgs" aria-live="polite"></div>
+<form class="ai-form" id="ai-form"><input id="ai-input" maxlength="500" placeholder="Например: с чего начать React?" autocomplete="off"><button class="btn" type="submit">→</button></form>
+</div>
+<div class="wrap"><header><button class="logo" data-act="go:home" aria-label="SkillGap, на главную"><span><i></i><i></i><i></i></span>SkillGap</button><div class="steps" id="steps" aria-hidden="true"></div></header><main id="main"></main></div>
+<script>
+const DATA={"skills": [{"slug": "html", "name": "HTML", "category": "language", "aliases": ["html", "html5", "хтмл"]}, {"slug": "css", "name": "CSS", "category": "language", "aliases": ["css", "css3"]}, {"slug": "javascript", "name": "JavaScript", "category": "language", "aliases": ["javascript", "js", "es6", "джаваскрипт"]}, {"slug": "typescript", "name": "TypeScript", "category": "language", "aliases": ["typescript", "ts", "тайпскрипт"]}, {"slug": "react", "name": "React", "category": "framework", "aliases": ["react", "react.js", "reactjs", "реакт"]}, {"slug": "vue", "name": "Vue", "category": "framework", "aliases": ["vue", "vue.js", "vuejs", "вью"]}, {"slug": "angular", "name": "Angular", "category": "framework", "aliases": ["angular", "ангуляр"]}, {"slug": "nextjs", "name": "Next.js", "category": "framework", "aliases": ["next.js", "nextjs"]}, {"slug": "redux", "name": "Redux", "category": "library", "aliases": ["redux", "redux toolkit", "rtk"]}, {"slug": "tailwind", "name": "Tailwind CSS", "category": "library", "aliases": ["tailwind", "tailwindcss", "tailwind css"]}, {"slug": "sass", "name": "SASS/SCSS", "category": "tool", "aliases": ["sass", "scss"]}, {"slug": "git", "name": "Git", "category": "tool", "aliases": ["git", "github", "gitlab", "гит"]}, {"slug": "rest-api", "name": "REST API", "category": "concept", "aliases": ["rest api", "restful", "api", "fetch", "axios"]}, {"slug": "responsive", "name": "Адаптивная вёрстка", "category": "concept", "aliases": ["адаптивная вёрстка", "адаптивная верстка", "адаптив", "responsive", "responsive design", "кроссбраузерная", "адаптивной верстки", "адаптивную верстку", "адаптивной версткой", "адаптивные сайты"]}, {"slug": "figma", "name": "Figma", "category": "tool", "aliases": ["figma", "фигма"]}, {"slug": "vite-webpack", "name": "Vite / Webpack", "category": "tool", "aliases": ["vite", "webpack", "вебпак"]}, {"slug": "jest", "name": "Тестирование (Jest)", "category": "tool", "aliases": ["jest", "unit tests", "unit-тесты", "тестирование"]}, {"slug": "nodejs", "name": "Node.js", "category": "language", "aliases": ["node.js", "nodejs", "node"]}, {"slug": "english", "name": "Английский язык", "category": "soft", "aliases": ["english", "английский", "английского", "английским", "английскому", "английском"]}, {"slug": "teamwork", "name": "Работа в команде", "category": "soft", "aliases": ["teamwork", "командная работа", "работа в команде", "scrum", "agile", "командной работы", "работы в команде", "работу в команде"]}], "vacancies": [{"title": "Junior Frontend Developer (Vue)", "company": "Mock Company 01", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "react", "vue", "rest-api", "responsive", "nodejs", "english"]}, {"title": "Junior Frontend-разработчик", "company": "Mock Company 02", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "git", "english"]}, {"title": "Junior Frontend Developer (Vue)", "company": "Mock Company 03", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "vue", "angular", "responsive", "figma"]}, {"title": "Junior Frontend Developer", "company": "Mock Company 04", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "git", "rest-api", "responsive", "vite-webpack", "english"]}, {"title": "Стажёр / Junior Frontend", "company": "Mock Company 05", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "react", "redux", "git", "figma"]}, {"title": "Junior Web Developer", "company": "Mock Company 06", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "redux", "git", "rest-api", "responsive"]}, {"title": "Junior Frontend Developer", "company": "Mock Company 07", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "sass", "git", "teamwork"]}, {"title": "Junior Frontend Developer (Vue)", "company": "Mock Company 08", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "vue", "git", "jest", "nodejs", "english"]}, {"title": "Frontend Developer (Junior)", "company": "Mock Company 09", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "tailwind", "git", "rest-api", "responsive"]}, {"title": "Junior Frontend Developer", "company": "Mock Company 10", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "sass", "git", "rest-api", "english"]}, {"title": "Junior Frontend Developer (Vue)", "company": "Mock Company 11", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "vue", "git", "rest-api", "responsive"]}, {"title": "Junior Web Developer", "company": "Mock Company 12", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "react", "nextjs", "git", "english"]}, {"title": "Junior React Developer", "company": "Mock Company 13", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "sass", "git", "responsive"]}, {"title": "Junior Frontend-разработчик", "company": "Mock Company 14", "source": "mock", "url": null, "isMock": true, "skills": ["html", "javascript", "react", "tailwind", "rest-api", "responsive"]}, {"title": "Frontend Developer (Junior)", "company": "Mock Company 15", "source": "mock", "url": null, "isMock": true, "skills": ["css", "javascript", "nextjs", "git", "rest-api", "responsive", "vite-webpack"]}, {"title": "Junior Frontend Developer", "company": "Mock Company 16", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "redux", "git", "figma"]}, {"title": "Стажёр / Junior Frontend", "company": "Mock Company 17", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "react", "tailwind", "git", "rest-api", "responsive", "vite-webpack"]}, {"title": "Junior Web Developer", "company": "Mock Company 18", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "react", "redux", "git", "responsive", "figma", "jest", "teamwork"]}, {"title": "Junior React Developer", "company": "Mock Company 19", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "git", "rest-api", "jest", "nodejs", "english"]}, {"title": "Junior Frontend-разработчик", "company": "Mock Company 20", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "react", "tailwind", "git", "responsive"]}, {"title": "Frontend Developer (Junior)", "company": "Mock Company 21", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "nextjs", "git", "rest-api", "responsive"]}, {"title": "Junior React Developer", "company": "Mock Company 22", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "nextjs", "redux", "git", "responsive"]}, {"title": "Стажёр / Junior Frontend", "company": "Mock Company 23", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "angular", "sass", "git", "rest-api", "responsive"]}, {"title": "Junior Web Developer", "company": "Mock Company 24", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "git", "rest-api", "figma", "english", "teamwork"]}, {"title": "Junior React Developer", "company": "Mock Company 25", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "git", "rest-api", "responsive", "figma", "teamwork"]}, {"title": "Junior Frontend-разработчик", "company": "Mock Company 26", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "git", "rest-api", "responsive", "english"]}, {"title": "Frontend Developer (Junior)", "company": "Mock Company 27", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "react", "responsive", "english"]}, {"title": "Junior React Developer", "company": "Mock Company 28", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "tailwind", "git"]}, {"title": "Стажёр / Junior Frontend", "company": "Mock Company 29", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "react", "figma", "vite-webpack"]}, {"title": "Junior Web Developer", "company": "Mock Company 30", "source": "mock", "url": null, "isMock": true, "skills": ["html", "css", "javascript", "typescript", "react", "git", "rest-api", "figma", "teamwork"]}], "tasks": [{"skill": "html", "order": 1, "title": "Пройти курс по HTML на MDN", "description": "Семантические теги, формы, таблицы.", "link": "https://developer.mozilla.org/ru/docs/Learn/HTML", "isFinalProject": false}, {"skill": "html", "order": 2, "title": "Сверстать страницу-резюме на чистом HTML", "description": "Использовать header, main, section, footer.", "link": null, "isFinalProject": false}, {"skill": "css", "order": 1, "title": "Изучить Flexbox и Grid", "description": "Пройти разделы про раскладку на MDN.", "link": "https://developer.mozilla.org/ru/docs/Learn/CSS/CSS_layout", "isFinalProject": false}, {"skill": "css", "order": 2, "title": "Пройти Flexbox Froggy и Grid Garden", "description": "Игровая практика по раскладке.", "link": "https://flexboxfroggy.com/#ru", "isFinalProject": false}, {"skill": "javascript", "order": 1, "title": "Пройти части 1–2 learn.javascript.ru", "description": "Основы языка, объекты, функции.", "link": "https://learn.javascript.ru/", "isFinalProject": false}, {"skill": "javascript", "order": 2, "title": "Сделать todo-список на чистом JS", "description": "Работа с DOM и событиями, сохранение в localStorage.", "link": null, "isFinalProject": false}, {"skill": "javascript", "order": 3, "title": "Решить 10 задач на массивы и строки", "description": "map, filter, reduce, деструктуризация.", "link": "https://www.codewars.com/", "isFinalProject": false}, {"skill": "typescript", "order": 1, "title": "Прочитать TypeScript Handbook", "description": "Типы, интерфейсы, дженерики.", "link": "https://www.typescriptlang.org/docs/handbook/intro.html", "isFinalProject": false}, {"skill": "typescript", "order": 2, "title": "Переписать todo-список на TypeScript", "description": "Типизировать все функции и данные.", "link": null, "isFinalProject": false}, {"skill": "react", "order": 1, "title": "Пройти официальный туториал React", "description": "Компоненты, props, state.", "link": "https://react.dev/learn", "isFinalProject": false}, {"skill": "react", "order": 2, "title": "Собрать приложение на React с хуками", "description": "useState, useEffect, работа со списками.", "link": null, "isFinalProject": false}, {"skill": "react", "order": 3, "title": "Подключить к React-приложению публичный API", "description": "Загрузка данных, состояния loading/error.", "link": null, "isFinalProject": false}, {"skill": "vue", "order": 1, "title": "Пройти Quick Start по Vue", "description": "Компоненты, директивы, реактивность.", "link": "https://vuejs.org/guide/quick-start.html", "isFinalProject": false}, {"skill": "vue", "order": 2, "title": "Собрать небольшое приложение на Vue", "description": "Например, каталог фильмов с фильтром.", "link": null, "isFinalProject": false}, {"skill": "angular", "order": 1, "title": "Пройти официальный туториал Angular", "description": "Компоненты, сервисы, роутинг.", "link": "https://angular.dev/tutorials", "isFinalProject": false}, {"skill": "angular", "order": 2, "title": "Собрать CRUD-приложение на Angular", "description": "Список с добавлением и удалением.", "link": null, "isFinalProject": false}, {"skill": "nextjs", "order": 1, "title": "Пройти курс Learn Next.js", "description": "Роутинг, серверные компоненты, загрузка данных.", "link": "https://nextjs.org/learn", "isFinalProject": false}, {"skill": "nextjs", "order": 2, "title": "Перенести React-проект на Next.js", "description": null, "link": null, "isFinalProject": false}, {"skill": "redux", "order": 1, "title": "Пройти Redux Essentials", "description": "Redux Toolkit, слайсы, селекторы.", "link": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts", "isFinalProject": false}, {"skill": "redux", "order": 2, "title": "Добавить Redux Toolkit в React-проект", "description": "Вынести глобальное состояние в store.", "link": null, "isFinalProject": false}, {"skill": "tailwind", "order": 1, "title": "Изучить основы Tailwind CSS", "description": "Утилитарные классы, адаптивные префиксы.", "link": "https://tailwindcss.com/docs", "isFinalProject": false}, {"skill": "tailwind", "order": 2, "title": "Сверстать лендинг на Tailwind", "description": null, "link": null, "isFinalProject": false}, {"skill": "sass", "order": 1, "title": "Прочитать Sass Basics", "description": "Переменные, вложенность, миксины.", "link": "https://sass-lang.com/guide/", "isFinalProject": false}, {"skill": "sass", "order": 2, "title": "Переписать стили проекта на SCSS", "description": null, "link": null, "isFinalProject": false}, {"skill": "git", "order": 1, "title": "Пройти Learn Git Branching", "description": "Коммиты, ветки, merge, rebase.", "link": "https://learngitbranching.js.org/?locale=ru_RU", "isFinalProject": false}, {"skill": "git", "order": 2, "title": "Создать аккаунт GitHub и залить проект", "description": "README, понятные коммиты.", "link": "https://docs.github.com/ru/get-started", "isFinalProject": false}, {"skill": "rest-api", "order": 1, "title": "Изучить Fetch API", "description": "GET/POST-запросы, JSON, обработка ошибок.", "link": "https://developer.mozilla.org/ru/docs/Web/API/Fetch_API/Using_Fetch", "isFinalProject": false}, {"skill": "rest-api", "order": 2, "title": "Сделать страницу с данными из публичного API", "description": "Например, погода или курсы валют.", "link": null, "isFinalProject": false}, {"skill": "responsive", "order": 1, "title": "Изучить адаптивный дизайн", "description": "Media queries, mobile-first, относительные единицы.", "link": "https://developer.mozilla.org/ru/docs/Learn/CSS/CSS_layout/Responsive_Design", "isFinalProject": false}, {"skill": "responsive", "order": 2, "title": "Сделать страницу-резюме адаптивной", "description": "Проверить на ширине 360, 768 и 1440 px.", "link": null, "isFinalProject": false}, {"skill": "figma", "order": 1, "title": "Пройти основы Figma для разработчика", "description": "Слои, отступы, экспорт ассетов, Dev Mode.", "link": "https://help.figma.com/hc/en-us", "isFinalProject": false}, {"skill": "figma", "order": 2, "title": "Сверстать один экран по макету из Figma Community", "description": "Попиксельное соответствие макету.", "link": "https://www.figma.com/community", "isFinalProject": false}, {"skill": "vite-webpack", "order": 1, "title": "Создать проект на Vite", "description": "Сборка, dev-сервер, переменные окружения.", "link": "https://vite.dev/guide/", "isFinalProject": false}, {"skill": "vite-webpack", "order": 2, "title": "Разобраться, что делает сборщик", "description": "Бандлинг, минификация, code splitting.", "link": null, "isFinalProject": false}, {"skill": "jest", "order": 1, "title": "Пройти Getting Started по Jest", "description": "Первые unit-тесты.", "link": "https://jestjs.io/docs/getting-started", "isFinalProject": false}, {"skill": "jest", "order": 2, "title": "Покрыть тестами 3 функции своего проекта", "description": null, "link": null, "isFinalProject": false}, {"skill": "nodejs", "order": 1, "title": "Пройти раздел Learn на nodejs.org", "description": "Модули, npm, файловая система.", "link": "https://nodejs.org/en/learn", "isFinalProject": false}, {"skill": "nodejs", "order": 2, "title": "Сделать простой сервер на Express", "description": "Один GET- и один POST-эндпоинт.", "link": null, "isFinalProject": false}, {"skill": "english", "order": 1, "title": "Читать документацию на английском по 20 минут в день", "description": "Выписывать незнакомые термины.", "link": null, "isFinalProject": false}, {"skill": "english", "order": 2, "title": "Описать свой проект в README на английском", "description": null, "link": null, "isFinalProject": false}, {"skill": "teamwork", "order": 1, "title": "Сделать pull request в проект товарища", "description": "Пройти code review и исправить замечания.", "link": null, "isFinalProject": false}, {"skill": "teamwork", "order": 2, "title": "Разобраться в Scrum: спринты, стендапы, ретро", "description": null, "link": "https://www.scrum.org/resources/what-scrum-module", "isFinalProject": false}, {"skill": "git", "order": 99, "title": "Собрать мини-проект в портфолио", "description": "Объединить изученные навыки в одном проекте, залить на GitHub и задеплоить (Vercel/Netlify).", "link": null, "isFinalProject": true}]};
+// Чистые функции расчёта (без DOM)
+const THRESHOLD = 20;
+const norm = t => t.toLowerCase().replace(/ё/g, 'е');
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function findSkills(text, skills) {
+  const t = norm(text);
+  return skills.filter(s => [...s.aliases, s.name].some(a =>
+    new RegExp('(?<![\\p{L}\\p{N}_])(?<![\\p{L}\\p{N}]\\.)' + esc(norm(a)) + '(?![\\p{L}\\p{N}_]|\\.[\\p{L}\\p{N}])', 'u').test(t)
+  )).map(s => s.slug);
+}
+
+function demand(skills, vacancies) {
+  const n = vacancies.length;
+  return skills.map(s => ({ slug: s.slug, p: n ? Math.round(vacancies.filter(v => v.skills.includes(s.slug)).length / n * 100) : 0 }));
+}
+
+// match_percent взвешенный, как в макете: вес навыка = доля вакансий
+function analyze(userSlugs, skills, vacancies) {
+  const required = demand(skills, vacancies).filter(s => s.p >= THRESHOLD).sort((a, b) => b.p - a.p);
+  const have = required.filter(s => userSlugs.includes(s.slug));
+  const missing = required.filter(s => !userSlugs.includes(s.slug));
+  const sum = l => l.reduce((a, s) => a + s.p, 0);
+  return {
+    required, have, missing, top3: missing.slice(0, 3),
+    match: required.length ? Math.round(sum(have) / sum(required) * 100) : 0,
+    total: vacancies.length, isDemo: vacancies.some(v => v.isMock)
+  };
+}
+
+const EXTRA_FINAL = [
+  'Оформите README и выложите проект онлайн',
+  'Подготовьте рассказ о проекте на 2 минуты',
+  'Откликнитесь на 5 вакансий Junior Frontend'
+];
+
+function buildPlan(missing, tasks) {
+  const of = slug => tasks.filter(t => t.skill === slug && !t.isFinalProject).sort((a, b) => a.order - b.order)
+    .map(t => ({ id: slug + ':' + t.order, skill: slug, title: t.title, link: t.link, done: false }));
+  const weeks = missing.slice(0, 3).map(s => ({ skills: [s.slug], items: of(s.slug) }));
+  const rest = missing.slice(3, 5).map(s => s.slug);
+  const fin = tasks.find(t => t.isFinalProject);
+  const finals = [fin.title, ...EXTRA_FINAL].map((title, i) => ({ id: 'final:' + i, skill: null, title, link: null, done: false }));
+  if (missing.length >= 3) weeks.push({ skills: rest, items: rest.flatMap(of), portfolio: true });
+  if (!weeks.length) weeks.push({ skills: [], items: [] });
+  const last = weeks[weeks.length - 1];
+  last.portfolio = true;
+  last.items.push(...finals);
+  return weeks.map((w, i) => ({ week: i + 1, ...w }));
+}
+
+if (typeof module !== 'undefined') module.exports = { findSkills, analyze, buildPlan };
+
+const { skills, vacancies, tasks } = DATA;
+const SHORT = { responsive: 'Адаптивность', english: 'Английский', jest: 'Тесты' };
+const name = slug => SHORT[slug] || skills.find(s => s.slug === slug).name;
+const WHY = {
+  react: 'Даёт самый заметный рост.', 'rest-api': 'Нужен для работы с данными.', typescript: 'Помогает писать надёжный код.',
+  javascript: 'Основа всего фронтенда.', html: 'Без него не собрать страницу.', css: 'Отвечает за внешний вид.',
+  git: 'Нужен для работы в команде.', responsive: 'Сайт должен работать на телефоне.', english: 'Нужен, чтобы читать документацию.', figma: 'Нужна, чтобы верстать по макету.'
+};
+const KEY = 'skillgap-v1';
+let state = { screen: 'home', tab: 'manual', picked: [], result: null, plan: null };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.picked)) state = s; } catch (e) {}
+if (state.screen === 'loading') state.screen = 'skills';
+let cvMsg = null, timer = null, busy = false, job = 0;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const required = analyze([], skills, vacancies).required;
+const esc_ = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plural = (n, a, b) => (n % 10 === 1 && n % 100 !== 11 ? a : b);
+
+const seg = (slug, have) => `<div class="seg ${have ? 'have' : 'miss'}" aria-label="${name(slug)}: ${have ? 'есть' : 'не хватает'}">${name(slug)}</div>`;
+const actions = (l, r) => `<div class="actions">${l}${r}</div>`;
+const btn = (label, act, ghost, off) => `<button class="btn${ghost ? ' ghost' : ''}" data-act="${act}"${off ? ' disabled' : ''}>${label}</button>`;
+
+const screens = {
+  home() {
+    const demoHave = ['javascript', 'html', 'css', 'git', 'responsive'];
+    return `<div class="hero"><div><h1>Узнайте, чего не хватает до первой работы</h1>
+<p>Сравним ваши навыки с требованиями из ${vacancies.length} ${vacancies.some(v => v.isMock) ? 'демонстрационных' : 'реальных'} вакансий Junior Frontend Developer и составим план на 30 дней.</p>${btn('Начать анализ', 'go:prof')}</div>
+<div class="card"><div class="cap">Пример: ${demoHave.length} из ${required.length} ключевых навыков есть</div><div class="grid">${required.map(s => seg(s.slug, demoHave.includes(s.slug))).join('')}</div></div></div>
+<h2>Как это работает</h2><div class="how">${[['Выберите профессию', 'Пока доступен Junior Frontend Developer.'], ['Добавьте навыки', 'Загрузите CV или отметьте навыки вручную.'], ['Получите план', 'Процент соответствия, пробелы и задачи на 4 недели.']]
+      .map(([t, d], i) => `<div class="card"><span class="num">${i + 1}</span><h3>${t}</h3><p class="cap">${d}</p></div>`).join('')}</div>`;
+  },
+  prof() {
+    return `<h2>Кем вы хотите стать?</h2><p class="muted">Мы сравним вас с требованиями работодателей этой профессии.</p>
+<div class="profs"><div class="card prof on" aria-current="true"><h3>Junior Frontend Developer</h3><span class="tag">На основе ${vacancies.length} вакансий</span></div>
+${['Junior Backend Developer', 'UX/UI-дизайнер', 'Аналитик данных'].map(t => `<div class="card prof off" aria-disabled="true"><h3>${t}</h3><span class="tag">Скоро</span></div>`).join('')}</div>
+${actions(btn('Назад', 'go:home', 1), btn('Продолжить', 'go:skills'))}`;
+  },
+  skills() {
+    const manual = `<div class="chips">${required.map(s => `<button class="chip${state.picked.includes(s.slug) ? ' on' : ''}" aria-pressed="${state.picked.includes(s.slug)}" data-act="pick:${s.slug}">${name(s.slug)}</button>`).join('')}</div>
+<p class="cap">Выбрано навыков: ${state.picked.length}</p>`;
+    const cv = `<div class="card drop" id="drop"><h3>Перетащите CV сюда</h3><p class="cap">PDF или DOCX, до 5 МБ</p>${btn(busy ? 'Читаем файл…' : 'Выбрать файл', 'file', 1, busy)}
+<input type="file" id="file" accept=".pdf,.docx" hidden>${cvMsg ? `<p class="${cvMsg.ok ? 'ok' : 'err'}" role="status">${esc_(cvMsg.text)}</p>` : ''}</div>`;
+    return `<h2>Что вы уже умеете?</h2><div class="tabs">${[['manual', 'Ввести навыки'], ['cv', 'Загрузить CV']].map(([k, l]) => `<button class="${state.tab === k ? 'on' : ''}" aria-pressed="${state.tab === k}" data-act="tab:${k}">${l}</button>`).join('')}</div>
+${state.tab === 'manual' ? manual : cv}${actions(btn('Назад', 'go:prof', 1), btn('Анализировать', 'run', 0, !state.picked.length || busy))}`;
+  },
+  loading() {
+    return `<div class="loading" role="status"><div class="bars">${[18, 38, 52, 32, 22].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .12}s"></i>`).join('')}</div>
+<h2>Сравниваем с ${vacancies.length} вакансиями</h2><p class="cap">Это займёт несколько секунд</p></div>`;
+  },
+  results() {
+    const r = state.result;
+    const cls = r.match >= 70 ? 'hi' : r.match < 40 ? 'lo' : '';
+    const list = (l, have) => l.map(s => `<div class="row ${have ? 'have' : 'miss'}"><span>${name(s.slug)}</span>${have ? '' : `<span>${s.p}% вакансий</span>`}</div>`).join('');
+    return `<h2>Ваш Skill Gap</h2><div class="top"><div class="card score"><div class="pct ${cls}">${r.match}%</div><p class="cap">соответствия вакансиям Junior Frontend</p>
+<p class="cap note">Считаем с учётом важности: навыки, которые чаще встречаются в вакансиях, весят больше</p>${r.isDemo ? '<p class="cap note">Оценка по демонстрационной выборке</p>' : ''}</div>
+<div class="card"><div class="cap">Ключевые навыки из вакансий</div><div class="grid">${r.required.map(s => seg(s.slug, r.have.some(h => h.slug === s.slug))).join('')}</div></div></div>
+<div class="two"><div class="card"><h3>Есть (${r.have.length})</h3>${list(r.have, true)}</div><div class="card"><h3>Не хватает (${r.missing.length})</h3>${list(r.missing, false)}</div></div>
+${r.top3.length ? `<div class="card" style="margin-top:24px"><h3>Что учить в первую очередь</h3>${r.top3.map((s, i) => `<div class="prio"><b class="n">${i + 1}</b><div><div>${name(s.slug)}</div><div class="cap">Встречается в ${s.p}% вакансий. ${WHY[s.slug] || ''}</div></div></div>`).join('')}</div>` : ''}
+<div class="card ai-card"><span class="ai-badge">✦ СОВЕТ ОТ ИИ</span><div class="ai-text${advice.key === adviceKey() && advice.text ? '' : ' wait'}" id="ai-advice">${advice.key === adviceKey() && advice.text ? fmt(advice.text) : 'ИИ разбирает ваш результат…'}</div></div>
+${actions(btn('Изменить навыки', 'go:skills', 1), btn('Открыть план на 30 дней', 'go:plan'))}`;
+  },
+  plan() {
+    const all = state.plan.flatMap(w => w.items), done = all.filter(t => t.done).length;
+    const title = w => [w.skills.map(name).join(' и '), w.portfolio ? 'портфолио и собеседования' : ''].filter(Boolean).join(', ');
+    return `<h2>План на 30 дней</h2><div class="card" style="margin-top:24px"><div class="cap">Выполнено ${done} из ${all.length} ${plural(all.length, 'задачи', 'задач')}</div>
+<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${done}"><i style="width:${done / all.length * 100}%"></i></div></div>
+<div class="two weeks">${state.plan.map(w => `<div class="card"><h3>Неделя ${w.week}: ${title(w)}</h3>${w.items.map(t => `<label class="task"><input type="checkbox" data-task="${t.id}"${t.done ? ' checked' : ''}><span>${t.skill ? name(t.skill) + ': ' : ''}${esc_(t.title)}</span>${t.link ? `<a href="${esc_(t.link)}" target="_blank" rel="noopener" aria-label="Открыть материал">↗</a>` : ''}</label>`).join('')}</div>`).join('')}</div>
+${actions(btn('К результатам', 'go:results', 1), btn('Начать заново', 'reset'))}`;
+  }
+};
+
+const STEP = { home: 0, prof: 1, skills: 2, loading: 3, results: 4, plan: 5 };
+function render() {
+  if (!screens[state.screen] || (['results', 'plan'].includes(state.screen) && !state.result)) state.screen = 'home';
+  document.getElementById('steps').innerHTML = [1, 2, 3, 4, 5].map(i => `<i class="${i <= STEP[state.screen] ? 'on' : ''}"></i>`).join('');
+  document.getElementById('main').innerHTML = screens[state.screen]();
+  save();
+  if (state.screen === 'results') loadAdvice();
+}
+
+// ---------- ИИ: совет и чат (запросы идут на нашу серверную функцию /api/ask) ----------
+let advice = { key: null, text: null, loading: false };
+let chat = [];
+const adviceKey = () => state.result ? [...state.result.have.map(s => s.slug)].sort().join(',') : '';
+const fmt = t => esc_(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[*-]\s+/gm, '• ').replace(/\n/g, '<br>');
+const aiContext = () => state.result ? {
+  match: state.result.match,
+  have: state.result.have.map(s => name(s.slug)),
+  missing: state.result.missing.map(s => `${name(s.slug)} (${s.p}% вакансий)`)
+} : {};
+async function askAI(payload) {
+  const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, context: aiContext() }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.answer) throw new Error(d.error || 'ИИ сейчас недоступен');
+  return d.answer;
+}
+async function loadAdvice() {
+  const key = adviceKey();
+  if ((advice.key === key && advice.text) || advice.loading) return;
+  advice = { key, text: null, loading: true };
+  let text;
+  try { text = await askAI({ mode: 'advice' }); } catch (e) { text = null; }
+  advice = { key, text, loading: false };
+  const el = document.getElementById('ai-advice');
+  if (!el || adviceKey() !== key) return;
+  el.classList.toggle('wait', !text);
+  el.innerHTML = text ? fmt(text) : 'Совет ИИ сейчас недоступен. Попробуйте обновить страницу чуть позже.';
+}
+function drawChat() {
+  const box = document.getElementById('ai-msgs');
+  const intro = { role: 'ai', text: state.result ? `Я видел ваш результат: ${state.result.match}% совпадения. Спросите, что учить, как начать или что значит любой навык.` : 'Привет! Я помогу разобраться с навыками фронтендера. Спросите что угодно про учёбу и первую работу.' };
+  box.innerHTML = [intro, ...chat].map(m => `<div class="ai-msg ${m.role === 'me' ? 'me' : 'ai'}">${m.wait ? '…' : fmt(m.text)}</div>`).join('');
+  box.scrollTop = box.scrollHeight;
+}
+const fab = document.getElementById('ai-fab'), panel = document.getElementById('ai-chat');
+function toggleChat(open) {
+  panel.hidden = !open; fab.setAttribute('aria-expanded', open);
+  if (open) { drawChat(); document.getElementById('ai-input').focus(); }
+}
+fab.addEventListener('click', () => toggleChat(panel.hidden));
+document.getElementById('ai-close').addEventListener('click', () => { toggleChat(false); fab.focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { toggleChat(false); fab.focus(); } });
+document.getElementById('ai-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = document.getElementById('ai-input'), q = input.value.trim();
+  if (!q || chat.some(m => m.wait)) return;
+  const history = chat.filter(m => !m.wait).map(({ role, text }) => ({ role, text }));
+  chat.push({ role: 'me', text: q }); input.value = '';
+  const pending = { role: 'ai', wait: true }; chat.push(pending); drawChat();
+  try { pending.text = await askAI({ mode: 'chat', question: q, history }); }
+  catch (err) { pending.text = 'Не получилось ответить: ' + err.message; }
+  pending.wait = false; drawChat();
+});
+function go(screen) { clearTimeout(timer); job++; busy = false; state.screen = screen; cvMsg = null; render(); window.scrollTo(0, 0); }
+
+const loadScript = src => new Promise((ok, fail) => {
+  if (document.querySelector(`script[src="${src}"]`)) return ok();
+  const s = document.createElement('script');
+  s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error('load')); };
+  document.head.appendChild(s);
+});
+const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+async function readText(file) {
+  const buf = await file.arrayBuffer();
+  if (/\.docx$/i.test(file.name)) {
+    await loadScript(CDN + 'mammoth/1.6.0/mammoth.browser.min.js');
+    return (await mammoth.extractRawText({ arrayBuffer: buf })).value;
+  }
+  await loadScript(CDN + 'pdf.js/3.11.174/pdf.min.js');
+  // worker подключается обычным скриптом: так он работает и с другого домена
+  await loadScript(CDN + 'pdf.js/3.11.174/pdf.worker.min.js');
+  const pdf = await pdfjsLib.getDocument({ data: buf, isEvalSupported: false }).promise;
+  let text = '';
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const c = await (await pdf.getPage(i)).getTextContent();
+    text += c.items.map(x => x.str + (x.hasEOL ? '\n' : '')).join('') + '\n';
+  }
+  return text;
+}
+async function handleFile(file) {
+  if (!file || busy) return;
+  const fail = text => { cvMsg = { text }; render(); };
+  if (!/\.(pdf|docx)$/i.test(file.name)) return fail('Этот формат не подходит. Загрузите PDF или DOCX.');
+  if (file.size > 5 * 1024 * 1024) return fail('Файл больше 5 МБ.');
+  const my = ++job;
+  busy = true; cvMsg = null; render();
+  try {
+    const text = await readText(file);
+    if (my !== job) return;
+    busy = false;
+    if (!text.trim()) return fail('Не удалось извлечь текст. Возможно, это скан.');
+    const found = findSkills(text, skills).filter(s => required.some(r => r.slug === s));
+    if (!found.length) return fail('Навыки не найдены. Отметьте их вручную.');
+    state.picked = [...new Set([...state.picked, ...found])];
+    cvMsg = { ok: true, text: 'Найдены навыки: ' + found.map(name).join(', ') };
+    render();
+  } catch (e) {
+    if (my !== job) return;
+    busy = false; fail('Не удалось прочитать файл. Проверьте файл и интернет.');
+  }
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const [act, arg] = el.dataset.act.split(':');
+  if (act === 'go') go(arg);
+  else if (act === 'tab') { state.tab = arg; cvMsg = null; render(); }
+  else if (act === 'pick') {
+    state.picked = state.picked.includes(arg) ? state.picked.filter(s => s !== arg) : [...state.picked, arg];
+    render(); document.querySelector(`[data-act="pick:${arg}"]`).focus();
+  } else if (act === 'file') document.getElementById('file').click();
+  else if (act === 'run') {
+    const old = state.plan ? state.plan.flatMap(w => w.items).filter(t => t.done).map(t => t.id) : [];
+    state.result = analyze(state.picked, skills, vacancies);
+    state.plan = buildPlan(state.result.missing, tasks);
+    state.plan.forEach(w => w.items.forEach(t => { t.done = old.includes(t.id); }));
+    go('loading'); timer = setTimeout(() => go('results'), 1500);
+  } else if (act === 'reset') { state = { screen: 'home', tab: 'manual', picked: [], result: null, plan: null }; go('home'); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'file') return handleFile(e.target.files[0]);
+  const id = e.target.dataset.task;
+  if (!id) return;
+  state.plan.forEach(w => w.items.forEach(t => { if (t.id === id) t.done = e.target.checked; }));
+  render(); document.querySelector(`[data-task="${id}"]`).focus();
+});
+['dragover', 'dragleave', 'drop'].forEach(type => document.addEventListener(type, e => {
+  e.preventDefault();
+  const d = document.getElementById('drop');
+  if (d) d.classList.toggle('over', type === 'dragover');
+  if (type === 'drop' && d) handleFile(e.dataTransfer.files[0]);
+}));
+render();
+</script></body></html>
